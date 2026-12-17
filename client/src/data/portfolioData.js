@@ -338,7 +338,7 @@ export const portfolioData = {
       subtitle: "Unsupervised Scientific Keyphrase Mining Pipeline",
       image: "/assets/project-nlp.jpg",
       visualType: "nlp-extract",
-      metric: "Multi-Model Salience Scoring",
+      metric: "Live Streamlit App Deployed",
       description:
         "Automated NLP keyphrase extraction system developed under Dr. Riyanka Manna at Amrita Vishwa Vidyapeetham, synthesizing statistical TF-IDF/RAKE, graph-based TextRank, and dense KeyBERT embeddings with maximal marginal relevance (MMR) and POS noun-phrase chunking.",
       caseStudy: {
@@ -354,6 +354,7 @@ export const portfolioData = {
       },
       tags: ["Python", "KeyBERT", "TextRank", "TF-IDF", "spaCy / NLTK", "MMR"],
       github: "https://github.com/umashankar1735/automated-keyword-extraction-nlp",
+      liveUrl: "https://automated-keyword-extraction-nlp.streamlit.app/",
     },
     {
       id: "green-harvest",
