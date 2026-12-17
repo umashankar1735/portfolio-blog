@@ -409,33 +409,8 @@ export const portfolioData = {
       github: "https://github.com/umashankar1735/fitlogi-fitness-app",
     },
     {
-      id: "carbonwise",
-      number: "10",
-      filterGroup: "AI & Research",
-      category: "Sustainability · Streamlit + Firebase",
-      title: "CarbonWise",
-      subtitle: "Gamified Personal Carbon Footprint Tracker",
-      image: "/assets/project-carbonwise.jpg",
-      visualType: "carbon-gauge",
-      metric: "Real-Time Firestore Sync",
-      description:
-        "Interactive sustainability app estimating daily CO2 emissions across travel, food, and electricity usage while offering actionable eco-alternatives, progress visualizations, and gamified eco-badges stored in Firebase Firestore.",
-      caseStudy: {
-        problem:
-          "Personal carbon calculators feel tedious and static, giving one-off estimates with zero ongoing feedback or behavioral motivation.",
-        solution:
-          "Built an interactive Streamlit tracker synced with Firebase Firestore to log travel, food, and power consumption alongside eco-alternative tips and badge milestones.",
-        impact: [
-          "Real-time Firestore persistence for historical emission trends and unlocked eco-badges.",
-          "Translates abstract kg-CO2 figures into concrete daily reduction recommendations.",
-        ],
-      },
-      tags: ["Python", "Streamlit", "Firebase Firestore", "Analytics"],
-      github: "https://github.com/umashankar1735/carbonwise-final",
-    },
-    {
       id: "parametric-curve-fitting",
-      number: "11",
+      number: "10",
       filterGroup: "Systems & ML",
       category: "R&D Mathematical Optimization",
       title: "Parametric Curve Fitting",
@@ -460,7 +435,7 @@ export const portfolioData = {
     },
     {
       id: "led-blinker-isr",
-      number: "12",
+      number: "11",
       filterGroup: "Systems & ML",
       category: "Embedded C · Low-Level Simulation",
       title: "ISR Microcontroller LED Blinker",
