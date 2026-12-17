@@ -313,7 +313,7 @@ export const portfolioData = {
       subtitle: "Video & Frame Facial Authenticity Pipeline",
       image: "/assets/project-deepfake.jpg",
       visualType: "deepfake-scanner",
-      metric: "ResNet-18 + FastAPI /predict/",
+      metric: "Live ResNet-18 + ONNX App",
       description:
         "End-to-end deepfake detection workflow featuring OpenCV frame extraction from DFDC-style metadata, PyTorch ResNet-18 transfer learning, video-level prediction aggregation, and a FastAPI inference endpoint.",
       caseStudy: {
@@ -328,6 +328,7 @@ export const portfolioData = {
       },
       tags: ["Python", "PyTorch", "ResNet-18", "OpenCV", "FastAPI"],
       github: "https://github.com/umashankar1735/DeepFake-11",
+      liveUrl: "https://deepfake-11-sqr.streamlit.app/",
     },
     {
       id: "nlp-keyword-extractor",
