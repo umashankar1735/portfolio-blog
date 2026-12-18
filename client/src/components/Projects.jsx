@@ -17,7 +17,6 @@ import {
   Layers,
   Leaf,
   ScanFace,
-  ShieldAlert,
   Sparkles,
   Sprout,
   Workflow,
@@ -36,13 +35,6 @@ const ARCHITECTURE_FLOWS = {
     { label: 'Cross-Encoder', sub: 'ms-marco-MiniLM', badge: 'Top-3 Scored' },
     { label: 'Grounded Output', sub: 'T5 Gate', badge: '82.3% Grounding' },
   ],
-  'elyro': [
-    { label: 'Bank / UPI Alert', sub: 'HDFC, ICICI, SBI MIME', badge: 'Event Ingest' },
-    { label: 'IMAP IDLE Socket', sub: 'imapflow connection', badge: '<40ms Latency' },
-    { label: 'Regex AST Parser', sub: 'Amount & Merchant Ext.', badge: 'Zero Loss' },
-    { label: 'libSQL Persistence', sub: 'Embedded SQLite', badge: 'ACID Atomic' },
-    { label: 'React 19 Telemetry', sub: 'Optimistic State', badge: 'Live UI' },
-  ],
   'spatio-temporal-video-summarizer': [
     { label: 'Raw Video Feed', sub: 'MP4, AVI, MOV, MKV', badge: '1080p Stream' },
     { label: 'Spatial Backbone', sub: 'ResNet-50 (24M Param)', badge: '2048D Embed' },
@@ -51,18 +43,11 @@ const ARCHITECTURE_FLOWS = {
     { label: 'Knapsack Reel', sub: 'Redundancy Filter', badge: '15-20% Budget' },
   ],
   'instore-optima': [
-    { label: 'Angular 17 UI', sub: 'Reactive Client', badge: 'Presentation' },
+    { label: 'React Web Client', sub: 'Role-Guarded UI', badge: 'Presentation' },
     { label: 'ASP.NET Core API', sub: 'Controllers & Filters', badge: 'Api Layer' },
-    { label: 'Application CQRS', sub: 'MediatR Handlers', badge: 'Business Logic' },
+    { label: 'Application Core', sub: 'Services & DTOs', badge: 'Business Logic' },
     { label: 'Domain Entities', sub: 'Inventory & Billing', badge: 'Core Domain' },
     { label: 'EF Core + MSSQL', sub: 'SQL Server Persistence', badge: 'Infrastructure' },
-  ],
-  'ai-guardian': [
-    { label: 'React Native App', sub: 'TypeScript Client', badge: 'Mobile App' },
-    { label: 'Sensor Accelerometer', sub: 'Motion Anomaly', badge: 'Raw Telemetry' },
-    { label: 'FastAPI ML Gate', sub: 'Scikit-Learn Filter', badge: 'False Alarm Red.' },
-    { label: 'Socket.IO Hub', sub: 'Live Location Rooms', badge: 'Real-Time' },
-    { label: 'SOS Alert Dispatch', sub: 'Google Maps API', badge: 'Emergency Out' },
   ],
   'deepfake-detect': [
     { label: 'Video Upload', sub: 'DFDC Benchmark Clip', badge: 'Input Video' },
@@ -117,34 +102,6 @@ const ProjectCustomArtwork = ({ visualType, compact }) => {
         </div>
       );
 
-    case 'elyro-stream':
-      return (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 px-4">
-          <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-mono">
-            <span className="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">
-              IMAP IDLE
-            </span>
-            <span className="text-cyan-400">→</span>
-            <span className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200">
-              AST Parser
-            </span>
-            {!compact && (
-              <>
-                <span className="text-cyan-400">→</span>
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
-                  libSQL + React 19
-                </span>
-              </>
-            )}
-          </div>
-          {!compact && (
-            <p className="text-[11px] font-mono text-cyan-300">
-              Real-Time Banking Alerts · Sub-40ms Ingestion
-            </p>
-          )}
-        </div>
-      );
-
     case 'video-summarizer':
       return (
         <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 px-4">
@@ -187,24 +144,6 @@ const ProjectCustomArtwork = ({ visualType, compact }) => {
                 <Layers className="w-3 h-3 text-cyan-400 shrink-0 ml-2" />
               </div>
             ),
-          )}
-        </div>
-      );
-
-    case 'safety-sos':
-      return (
-        <div className="relative flex flex-col items-center justify-center">
-          <div className="relative w-20 h-20 flex items-center justify-center">
-            <span className="absolute inset-0 rounded-full border border-cyan-400/35 animate-ping" />
-            <span className="absolute inset-2 rounded-full border border-sky-400/40" />
-            <div className="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-300/50 flex items-center justify-center text-cyan-200">
-              <ShieldAlert className="w-5 h-5" />
-            </div>
-          </div>
-          {!compact && (
-            <p className="mt-2 text-[11px] font-mono text-cyan-300">
-              Socket.IO Live SOS · FastAPI ML Filter
-            </p>
           )}
         </div>
       );
@@ -391,7 +330,7 @@ const ProjectVisualStage = ({ project, compact = false, zoomed = false, view = '
 };
 
 const Projects = () => {
-  const { projects } = portfolioData;
+  const { projects, legacyProjects = [] } = portfolioData;
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(projects[0]);
   const [modalProject, setModalProject] = useState(null);
@@ -730,6 +669,50 @@ const Projects = () => {
             )}
           </div>
         </div>
+
+        {/* Sub-section: The Legacy (Startup Ventures kept abstracted) */}
+        {legacyProjects.length > 0 && (
+          <div id="the-legacy" className="mt-20 pt-14 border-t border-cyan-500/20">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-cyan-500/10 text-cyan-300 border border-cyan-400/25 mb-3">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Stealth · Startup Track
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  The Legacy
+                </h3>
+                <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
+                  Product ventures under active long-term development — shared at a high level to protect proprietary architecture.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {legacyProjects.map((item) => (
+                <div
+                  key={item.id}
+                  className="glass-panel rounded-2xl p-6 sm:p-7 border border-cyan-400/25 hover:border-cyan-400/45 transition-colors flex flex-col justify-between gap-4"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="font-mono text-xs text-cyan-300/90">/{item.number}</span>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-slate-900/90 text-emerald-300 border border-emerald-400/25">
+                        {item.domain}
+                      </span>
+                    </div>
+                    <h4 className="font-display text-xl sm:text-2xl font-bold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Rich Case Study Modal (Problem -> Build -> Result) */}

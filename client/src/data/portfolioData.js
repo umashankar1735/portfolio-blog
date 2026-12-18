@@ -234,34 +234,8 @@ export const portfolioData = {
       ],
     },
     {
-      id: "elyro",
-      number: "02",
-      filterGroup: "Full-Stack & .NET",
-      category: "Fintech Telemetry · Express 5 + React 19",
-      title: "ELYRO",
-      subtitle: "Automated Expense Telemetry & Email Stream Ingestion",
-      image: "/assets/project-elyro.jpg",
-      visualType: "elyro-stream",
-      metric: "Zero-Touch IMAP Ingestion · libSQL",
-      description:
-        "Zero-touch financial telemetry engine that automatically ingests bank & UPI transactions via persistent IMAP email streaming (imapflow + mailparser), normalizes financial attributes, and stores indexed telemetry in libSQL/SQLite with a React 19 + Tailwind v4 UI.",
-      caseStudy: {
-        problem:
-          "Manual expense tracking suffers from 90%+ user dropoff within weeks, while mobile SMS scrapers are blocked by modern OS security sandboxes.",
-        solution:
-          "Engineered an event-driven background pipeline establishing long-lived IMAP IDLE sockets to parse incoming bank transaction MIME alerts in <40ms, extract merchant/amount AST tokens, and update embedded libSQL tables.",
-        impact: [
-          "Eliminated manual transaction entry with 100% automated parsing of bank and UPI alert envelopes.",
-          "Guaranteed strict local privacy and sub-4ms query aggregation via embedded libSQL/SQLite.",
-          "Modern reactive dashboard built on React 19 and Tailwind v4 with optimistic transaction updates.",
-        ],
-      },
-      tags: ["React 19", "Express 5", "libSQL", "IMAPFlow", "Tailwind v4", "Node.js"],
-      github: "https://github.com/umashankar1735",
-    },
-    {
       id: "instore-optima",
-      number: "03",
+      number: "02",
       filterGroup: "Full-Stack & .NET",
       category: "Enterprise .NET 8 · Clean Architecture",
       title: "InStore Optima",
@@ -319,7 +293,7 @@ export const portfolioData = {
     },
     {
       id: "spatio-temporal-video-summarizer",
-      number: "04",
+      number: "03",
       filterGroup: "AI & Research",
       category: "Deep Learning · 29M+ Parameter Fusion",
       title: "Spatio-Temporal Video Summarizer",
@@ -344,34 +318,8 @@ export const portfolioData = {
       github: "https://github.com/umashankar1735/spatio-temporal-video-summarization",
     },
     {
-      id: "ai-guardian",
-      number: "05",
-      filterGroup: "Full-Stack & .NET",
-      category: "Hackathon Team Lead · Mobile + AI",
-      title: "AI Guardian for Women Safety",
-      subtitle: "Real-Time SOS, Red-Zone Alerts & Sensor AI",
-      image: "/assets/project-guardian.jpg",
-      visualType: "safety-sos",
-      metric: "Real-Time Socket.IO + ML Filter",
-      description:
-        "Led development of a cross-platform women's safety mobile app with red-zone alerts, SOS triggers, fake-call simulation, Google Maps tracking, gamified awareness challenges, and a FastAPI + Scikit-learn sensor pipeline reducing false positives.",
-      caseStudy: {
-        problem:
-          "Emergency safety apps suffer from accidental SOS false alarms triggered by normal motion and lack real-time geo-contextual hazard awareness.",
-        solution:
-          "Built a React Native (TypeScript) mobile client paired with Node.js + Socket.IO live location rooms, MongoDB storage, and a FastAPI + Scikit-learn accelerometer anomaly classifier.",
-        impact: [
-          "Combined instant SOS dispatch, Google Maps live tracking, red-zone warnings, and fake-call triggers.",
-          "Filtered out benign motion spikes via the FastAPI + Scikit-learn sensor verification microservice.",
-          "Added gamified safety awareness challenges while leading full-stack delivery as team lead.",
-        ],
-      },
-      tags: ["React Native", "TypeScript", "Node.js", "MongoDB", "Socket.IO", "FastAPI"],
-      github: "https://github.com/umashankar1735/ai-for-women-safety",
-    },
-    {
       id: "deepfake-detect",
-      number: "06",
+      number: "04",
       filterGroup: "AI & Research",
       category: "Computer Vision · PyTorch ResNet-18",
       title: "DeepFakeDetect++",
@@ -429,7 +377,7 @@ export const portfolioData = {
     },
     {
       id: "nlp-keyword-extractor",
-      number: "07",
+      number: "05",
       filterGroup: "AI & Research",
       category: "NLP & Information Retrieval · KeyBERT / TextRank",
       title: "Automated Keyword Extraction",
@@ -488,7 +436,7 @@ export const portfolioData = {
     },
     {
       id: "green-harvest",
-      number: "08",
+      number: "06",
       filterGroup: "AI & Research",
       category: "Generative AI · Multi-Agent Advisory",
       title: "GreenHarvest AI (AgriGPT)",
@@ -546,7 +494,7 @@ export const portfolioData = {
     },
     {
       id: "fitness-app",
-      number: "09",
+      number: "07",
       filterGroup: "Full-Stack & .NET",
       category: "Full-Stack MERN · University Project",
       title: "Fitness Monitoring Web App",
@@ -571,7 +519,7 @@ export const portfolioData = {
     },
     {
       id: "parametric-curve-fitting",
-      number: "10",
+      number: "08",
       filterGroup: "Systems & ML",
       category: "R&D Mathematical Optimization",
       title: "Parametric Curve Fitting",
@@ -596,7 +544,7 @@ export const portfolioData = {
     },
     {
       id: "led-blinker-isr",
-      number: "11",
+      number: "09",
       filterGroup: "Systems & ML",
       category: "Embedded C · Low-Level Simulation",
       title: "ISR Microcontroller LED Blinker",
@@ -618,6 +566,25 @@ export const portfolioData = {
       },
       tags: ["Embedded C", "ISR", "GPIO", "Lux Sensors", "System Simulation"],
       github: "https://github.com/umashankar1735/Microcontroller-Based-LED-Blinker-",
+    },
+  ],
+
+  legacyProjects: [
+    {
+      id: "elyro",
+      number: "01",
+      title: "ELYRO (Dream)",
+      domain: "Personal Fintech · Startup Track",
+      description:
+        "Zero-touch personal finance and automated expense awareness platform envisioned to keep everyday money tracking effortless and private.",
+    },
+    {
+      id: "ai-guardian",
+      number: "02",
+      title: "AI Guardian for Women Safety (Dream)",
+      domain: "Personal Safety & AI · Startup Track",
+      description:
+        "Proactive personal safety companion being shaped for startup-scale real-time emergency awareness, reliable SOS dispatch, and smart hazard protection.",
     },
   ],
 
