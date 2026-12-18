@@ -41,9 +41,11 @@ export default function PublicationModal({ isOpen, onClose }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      window.__lenis?.start();
     };
   }, [isOpen, onClose]);
 
@@ -67,7 +69,10 @@ export default function PublicationModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden"
+        >
           {/* Backdrop */}
           <Motion.div
             initial={{ opacity: 0 }}
@@ -117,7 +122,10 @@ export default function PublicationModal({ isOpen, onClose }) {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-6">
+            <div
+              data-lenis-prevent
+              className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8 space-y-6"
+            >
               {/* Title & Authors */}
               <div className="space-y-3 pb-6 border-b border-white/10">
                 <h2 className="text-xl sm:text-2xl font-serif italic text-slate-100 leading-snug">

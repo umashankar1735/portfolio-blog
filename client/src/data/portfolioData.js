@@ -577,6 +577,13 @@ export const portfolioData = {
       domain: "Personal Fintech · Startup Track",
       description:
         "Zero-touch personal finance and automated expense awareness platform envisioned to keep everyday money tracking effortless and private.",
+      vision:
+        "Eliminates the friction of manual budgeting apps by turning passive financial signals into clear, private personal spend visibility.",
+      pillars: [
+        "Hands-free expense capture without tedious manual logging",
+        "Strict privacy-first design centered around user ownership",
+        "Instant monthly clarity and clean personal financial insights",
+      ],
     },
     {
       id: "ai-guardian",
@@ -585,6 +592,13 @@ export const portfolioData = {
       domain: "Personal Safety & AI · Startup Track",
       description:
         "Proactive personal safety companion being shaped for startup-scale real-time emergency awareness, reliable SOS dispatch, and smart hazard protection.",
+      vision:
+        "Reimagines emergency safety software to react reliably under pressure, alert trusted contacts fast, and filter out false triggers.",
+      pillars: [
+        "Rapid SOS & contextual live safety escalation when seconds count",
+        "Proactive hazard & safe-route intelligence before risk escalates",
+        "Adaptive signal awareness engineered to cut false alarms",
+      ],
     },
   ],
 

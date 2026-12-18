@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import {
   Activity,
@@ -334,6 +334,7 @@ const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(projects[0]);
   const [modalProject, setModalProject] = useState(null);
+  const [modalLegacy, setModalLegacy] = useState(null);
   const [isHoveringList, setIsHoveringList] = useState(false);
   const [hoverPos, setHoverPos] = useState({ x: 0, y: 0 });
   const [stageHover, setStageHover] = useState(false);
@@ -346,6 +347,24 @@ const Projects = () => {
     setActiveShotIdx(0);
     setModalProject(project);
   };
+
+  useEffect(() => {
+    if (!modalProject && !modalLegacy) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setModalProject(null);
+        setModalLegacy(null);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      window.__lenis?.start();
+    };
+  }, [modalProject, modalLegacy]);
 
   const visibleProjects =
     activeFilter === 'All'
@@ -368,7 +387,7 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="relative py-24 px-5 sm:px-8">
+    <section id="projects" className="relative py-24 px-5 sm:px-8 scroll-mt-24">
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           badge="02 // Selected Work"
@@ -672,7 +691,7 @@ const Projects = () => {
 
         {/* Sub-section: The Legacy (Startup Ventures kept abstracted) */}
         {legacyProjects.length > 0 && (
-          <div id="the-legacy" className="mt-20 pt-14 border-t border-cyan-500/20">
+          <div id="the-legacy" className="mt-20 pt-14 border-t border-cyan-500/20 scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-widest bg-cyan-500/10 text-cyan-300 border border-cyan-400/25 mb-3">
@@ -683,7 +702,7 @@ const Projects = () => {
                   The Legacy
                 </h3>
                 <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-                  Product ventures under active long-term development — shared at a high level to protect proprietary architecture.
+                  Product ventures under active long-term development — click either card for a high-level overview.
                 </p>
               </div>
             </div>
@@ -692,7 +711,17 @@ const Projects = () => {
               {legacyProjects.map((item) => (
                 <div
                   key={item.id}
-                  className="glass-panel rounded-2xl p-6 sm:p-7 border border-cyan-400/25 hover:border-cyan-400/45 transition-colors flex flex-col justify-between gap-4"
+                  role="button"
+                  tabIndex={0}
+                  data-cursor="OVERVIEW"
+                  onClick={() => setModalLegacy(item)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setModalLegacy(item);
+                    }
+                  }}
+                  className="group glass-panel glass-panel-hover rounded-2xl p-6 sm:p-7 border border-cyan-400/25 hover:border-cyan-400/50 transition-all cursor-pointer flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-3">
@@ -701,12 +730,16 @@ const Projects = () => {
                         {item.domain}
                       </span>
                     </div>
-                    <h4 className="font-display text-xl sm:text-2xl font-bold text-white">
+                    <h4 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-cyan-200 transition-colors">
                       {item.title}
                     </h4>
                     <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                       {item.description}
                     </p>
+                  </div>
+                  <div className="pt-3 border-t border-cyan-500/15 flex items-center justify-between text-xs font-mono text-cyan-300/80 group-hover:text-cyan-300">
+                    <span>View Startup Overview</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
               ))}
@@ -722,15 +755,17 @@ const Projects = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            data-lenis-prevent
             onClick={() => setModalProject(null)}
-            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden"
           >
             <Motion.div
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.94, opacity: 0, y: 16 }}
+              data-lenis-prevent
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel rounded-3xl max-w-3xl w-full overflow-hidden shadow-cyber-lg border border-cyan-400/35 my-auto max-h-[90vh] flex flex-col"
+              className="glass-panel rounded-3xl max-w-3xl w-full overflow-hidden shadow-cyber-lg border border-cyan-400/35 max-h-[90vh] flex flex-col"
             >
               <div className="relative h-52 sm:h-60 bg-slate-900 shrink-0">
                 <ProjectVisualStage project={modalProject} view={modalView} />
@@ -767,7 +802,10 @@ const Projects = () => {
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              <div
+                data-lenis-prevent
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 sm:p-8 space-y-6"
+              >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-mono uppercase tracking-widest text-cyan-300">
@@ -986,6 +1024,93 @@ const Projects = () => {
                     <Github className="w-4 h-4" />
                     Open on GitHub
                   </a>
+                </div>
+              </div>
+            </Motion.div>
+          </Motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightweight Stealth Venture Overview Modal (The Legacy) */}
+      <AnimatePresence>
+        {modalLegacy && (
+          <Motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            data-lenis-prevent
+            onClick={() => setModalLegacy(null)}
+            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden"
+          >
+            <Motion.div
+              initial={{ scale: 0.94, opacity: 0, y: 16 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.94, opacity: 0, y: 16 }}
+              data-lenis-prevent
+              onClick={(e) => e.stopPropagation()}
+              className="glass-panel rounded-3xl max-w-xl w-full overflow-hidden shadow-cyber-lg border border-cyan-400/35 max-h-[88vh] flex flex-col"
+            >
+              <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-cyan-500/20 bg-slate-950/70">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-300 border border-emerald-400/25 mb-2">
+                    <Sparkles className="w-3 h-3" />
+                    {modalLegacy.domain}
+                  </span>
+                  <h3 className="font-display text-2xl font-bold text-white">
+                    {modalLegacy.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalLegacy(null)}
+                  aria-label="Close venture overview"
+                  className="p-2 rounded-full bg-slate-900 text-slate-300 border border-cyan-400/25 hover:text-cyan-300 transition shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div
+                data-lenis-prevent
+                className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 space-y-5"
+              >
+                <div className="rounded-2xl bg-slate-950/75 border border-cyan-500/15 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5">
+                    01 // Vision
+                  </p>
+                  <p className="text-sm text-slate-200 leading-relaxed">
+                    {modalLegacy.vision || modalLegacy.description}
+                  </p>
+                </div>
+
+                {modalLegacy.pillars?.length > 0 && (
+                  <div className="rounded-2xl bg-slate-950/75 border border-emerald-400/20 p-4">
+                    <p className="font-mono text-[11px] uppercase tracking-widest text-emerald-300 mb-2">
+                      02 // Core Focus
+                    </p>
+                    <ul className="space-y-2">
+                      {modalLegacy.pillars.map((pillar) => (
+                        <li key={pillar} className="flex items-start gap-2 text-sm text-slate-200">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <span>{pillar}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <p className="text-xs font-mono text-slate-400">
+                  Stealth startup venture — detailed architecture and repositories are kept private.
+                </p>
+
+                <div className="pt-2 border-t border-cyan-500/15 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setModalLegacy(null)}
+                    className="px-4 py-2 rounded-xl text-sm text-slate-300 border border-slate-700 hover:border-slate-500 transition"
+                  >
+                    Close
+                  </button>
                 </div>
               </div>
             </Motion.div>

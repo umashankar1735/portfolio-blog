@@ -27,7 +27,12 @@ function HomePage() {
     if (targetId) {
       window.setTimeout(() => {
         const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!el) return;
+        if (window.__lenis) {
+          window.__lenis.scrollTo(el, { offset: -80 });
+        } else {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }, 120);
     }
   }, [location.state]);
@@ -127,6 +132,7 @@ function App() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    window.__lenis = lenis;
 
     let rafId = 0;
     const raf = (time) => {
@@ -137,13 +143,14 @@ function App() {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      if (window.__lenis === lenis) window.__lenis = null;
       lenis.destroy();
     };
   }, []);
 
   return (
     <Router>
-      <div className="min-h-screen flex flex-col bg-[#030712] text-slate-100 relative overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-[#030712] text-slate-100 relative overflow-x-clip">
         <Preloader />
         <CustomCursor />
         <div className="film-grain" aria-hidden="true" />

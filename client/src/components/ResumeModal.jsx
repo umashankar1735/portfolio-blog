@@ -88,9 +88,11 @@ export default function ResumeModal({ isOpen, onClose }) {
     };
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
+      window.__lenis?.start();
     };
   }, [isOpen, onClose]);
 
@@ -111,7 +113,10 @@ export default function ResumeModal({ isOpen, onClose }) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden"
+        >
           {/* Backdrop */}
           <Motion.div
             initial={{ opacity: 0 }}
