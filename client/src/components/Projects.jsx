@@ -699,7 +699,7 @@ const Projects = () => {
                         <Github className="w-4 h-4" />
                         Source
                       </a>
-                      {stageProject.liveUrl ? (
+                      {stageProject.liveUrl && (
                         <a
                           href={stageProject.liveUrl}
                           target="_blank"
@@ -710,7 +710,8 @@ const Projects = () => {
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
-                      ) : stageProject.screenshots?.length > 0 && (
+                      )}
+                      {stageProject.screenshots?.length > 0 && (
                         <button
                           type="button"
                           onClick={() => openProjectModal(stageProject)}

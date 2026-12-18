@@ -200,6 +200,38 @@ export const portfolioData = {
       github: "https://github.com/umashankar1735/unified-digital-companion",
       liveUrl: "https://unified-digital-companion.netlify.app/",
       hasPublication: true,
+      screenshots: [
+        {
+          title: "01 · Ask Unified Intent Router",
+          caption: "Minimalist Auto-Route composer returning a single citation-grounded answer across 20,282 QA records",
+          src: "/assets/udc-01-ask.png",
+        },
+        {
+          title: "02 · Legal Awareness Workbench",
+          caption: "ERSS 112 / BNS safety banner with structured statutory & case-precedent guidance",
+          src: "/assets/udc-02-legal.png",
+        },
+        {
+          title: "03 · Campus Support Hybrid RAG",
+          caption: "Reciprocal Rank Fusion (BM25 + FAISS) with 0.45 HITL Student Affairs escalation gate",
+          src: "/assets/udc-03-campus.png",
+        },
+        {
+          title: "04 · Benchmarks & Live Evaluation",
+          caption: "Springer LNEE Ch. 26 comparisons paired with live Recall@1/Recall@3 benchmark runner",
+          src: "/assets/udc-04-metrics.png",
+        },
+        {
+          title: "05 · Reports & Corpus Exports",
+          caption: "Springer paper PDF viewer, BibTeX citation copy, and curated dataset downloads",
+          src: "/assets/udc-05-reports.png",
+        },
+        {
+          title: "06 · Runtime Settings & Diagnostics",
+          caption: "Live retrieval thresholds, hybrid weights, API override, and cache controls",
+          src: "/assets/udc-06-settings.png",
+        },
+      ],
     },
     {
       id: "elyro",
@@ -362,6 +394,38 @@ export const portfolioData = {
       tags: ["Python", "PyTorch", "ResNet-18", "OpenCV", "FastAPI"],
       github: "https://github.com/umashankar1735/DeepFake-11",
       liveUrl: "https://deepfake-11-sqr.streamlit.app/",
+      screenshots: [
+        {
+          title: "01 · Forensic Overview & Verdict",
+          caption: "Pipeline workflow, DFDC sample selector, and ensemble authenticity score (FAKE 86.5%)",
+          src: "/assets/deepfake-01-overview.png",
+        },
+        {
+          title: "02 · Face Localization & Forensic Maps",
+          caption: "Haar face crop aligned at 128×128 alongside Error Level Analysis (ELA) and 2D FFT maps",
+          src: "/assets/deepfake-02-maps.png",
+        },
+        {
+          title: "03 · Forensic Signal Breakdown",
+          caption: "ResNet-18 deep score, spectral artifact probability, Laplacian sharpness, and luma telemetry",
+          src: "/assets/deepfake-03-signals.png",
+        },
+        {
+          title: "04 · Video Frame Timeline",
+          caption: "Temporal multi-frame voting mode for MP4/MOV/AVI uploaded video streams",
+          src: "/assets/deepfake-04-timeline.png",
+        },
+        {
+          title: "05 · Authentic Sample Verification",
+          caption: "Verified genuine sample classification (REAL, low 11/100 suspicion rating, 89.5% confidence)",
+          src: "/assets/deepfake-05-real.png",
+        },
+        {
+          title: "06 · Media Upload & Scanner Settings",
+          caption: "Custom image/video dropzone with frame sampling count and ground-truth inspection",
+          src: "/assets/deepfake-06-upload.png",
+        },
+      ],
     },
     {
       id: "nlp-keyword-extractor",
@@ -389,6 +453,38 @@ export const portfolioData = {
       tags: ["Python", "KeyBERT", "TextRank", "TF-IDF", "spaCy / NLTK", "MMR"],
       github: "https://github.com/umashankar1735/automated-keyword-extraction-nlp",
       liveUrl: "https://automated-keyword-extraction-nlp.streamlit.app/",
+      screenshots: [
+        {
+          title: "01 · Scientific Keyphrase Workbench",
+          caption: "Hybrid Ensemble extraction header with document richness and MMR diversity metrics",
+          src: "/assets/nlp-01-overview.png",
+        },
+        {
+          title: "02 · Inline Highlights & Export Table",
+          caption: "Ranked keyphrase pills, highlighted manuscript preview, and multi-algorithm CSV export",
+          src: "/assets/nlp-02-keywords.png",
+        },
+        {
+          title: "03 · Top-12 Salience Visualization",
+          caption: "Interactive Plotly ranking of hybrid ensemble salience scores across extracted phrases",
+          src: "/assets/nlp-03-salience.png",
+        },
+        {
+          title: "04 · Word Co-occurrence Network",
+          caption: "Graph centrality map sized by PageRank across a 4-token co-occurrence window",
+          src: "/assets/nlp-04-network.png",
+        },
+        {
+          title: "05 · Multi-Algorithm Comparison",
+          caption: "Side-by-side Hybrid, TF-IDF, RAKE, YAKE!, TextRank, and MMR diversity breakdown",
+          src: "/assets/nlp-05-comparison.png",
+        },
+        {
+          title: "06 · Custom Abstract Extraction",
+          caption: "Real-time mining on pasted biomedical abstracts and uploaded PDF/DOCX documents",
+          src: "/assets/nlp-06-custom.png",
+        },
+      ],
     },
     {
       id: "green-harvest",
@@ -415,6 +511,38 @@ export const portfolioData = {
       tags: ["Python", "LangChain", "Grok / OpenAI", "Ollama", "SQLite", "Streamlit"],
       github: "https://github.com/umashankar1735/Green-Harvest-AI",
       liveUrl: "https://greenharvest-ai-dert6gb5xv7ajc2eoolxcc.streamlit.app/",
+      screenshots: [
+        {
+          title: "01 · Farmer Context & Field Profile",
+          caption: "Structured district, soil type, irrigation, crop season, and acreage normalization",
+          src: "/assets/greenharvest-01-farmer.png",
+        },
+        {
+          title: "02 · Live Open-Meteo Weather Telemetry",
+          caption: "Real-time temperature, humidity, rain probability, and irrigation safety advisories",
+          src: "/assets/greenharvest-02-weather.png",
+        },
+        {
+          title: "03 · Scaled Agronomy & NPK Guidance",
+          caption: "Acreage-scaled NPK dosage, water management, pest control, and seed varieties",
+          src: "/assets/greenharvest-03-advice.png",
+        },
+        {
+          title: "04 · Market Price & Yield Projection",
+          caption: "Estimated harvest output, market demand trend, and gross revenue computation",
+          src: "/assets/greenharvest-04-market.png",
+        },
+        {
+          title: "05 · AgriGPT Chat & Leaf Diagnostics",
+          caption: "Conversational Whisper + Groq Q&A paired with symptom/image crop disease scanner",
+          src: "/assets/greenharvest-05-assistant.png",
+        },
+        {
+          title: "06 · Multi-Agent Action Plan",
+          caption: "Synthesized stage-wise fertilizer schedule and 2-week farmer checklist",
+          src: "/assets/greenharvest-06-report.png",
+        },
+      ],
     },
     {
       id: "fitness-app",
