@@ -45,10 +45,10 @@ ASP .NET Full Stack with React | Feb 2026 - Jun 2026
 PUBLICATIONS & KEY RESEARCH
 Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support
 Author & Developer | Nov 2025 - Mar 2026
-• Publication: Accepted at Confluence 2026 (Springer Lecture Notes in Electrical Engineering - LNEE).
-• An intelligent multi-agent system enabling reliable access to legal and institutional procedures with verified grounding.
-• Achieved 82.3% grounding accuracy, 94.1% intent routing accuracy, and 0.0% hallucination rate on IndicLegalQA.
-• Technologies: Python, InLegalBERT, T5 (RAG), Hybrid Retrieval (BM25 + FAISS), Cross-Encoder Reranker, Ensemble Learning, SQLite.
+• Publication: Published in Springer LNEE Vol. 1694, Chapter 26 (Advancements in IoT, Networking, and Cloud Computing · DOI: 10.1007/978-981-92-6632-6_26).
+• Multi-agent RRF hybrid RAG framework enabling reliable access to legal awareness and institutional procedures with PII masking and ERSS 112 notices.
+• Achieved 82.3% grounding accuracy, 94.1% intent routing accuracy, and 4.2/5 expert rating across 500 sampled answers (0% extractive fabrication).
+• Technologies: Python, Legal-BERT, T5 (RAG + Fallback), Hybrid Retrieval (RRF BM25 + FAISS), Cross-Encoder Reranker, Ensemble Learning, FastAPI.
 
 FLAGSHIP PROJECTS
 1. ELYRO - Automated Expense Telemetry & Financial Engine

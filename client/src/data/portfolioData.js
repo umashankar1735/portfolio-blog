@@ -147,10 +147,10 @@ export const portfolioData = {
 
   honors: [
     {
-      badge: "Publication · Springer LNEE",
-      title: "Confluence 2026 Accepted Paper",
+      badge: "Publication · Springer LNEE Vol. 1694",
+      title: "Springer LNEE Chapter 26 (Confluence 2026)",
       detail:
-        '"Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support" — accepted for Springer Lecture Notes in Electrical Engineering.',
+        '"Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support" — published in Advancements in IoT, Networking, and Cloud Computing (LNEE Vol. 1694, Ch. 26 · DOI: 10.1007/978-981-92-6632-6_26).',
     },
     {
       badge: "Leadership · 2023 - 2026",
@@ -177,23 +177,23 @@ export const portfolioData = {
       id: "unified-digital-companion",
       number: "01",
       filterGroup: "AI & Research",
-      category: "Final-Year Research · Springer LNEE",
+      category: "Final-Year Research · Springer LNEE Vol. 1694 Ch. 26",
       title: "Unified Digital Companion",
       subtitle: "Grounded Legal & Institutional RAG Framework",
       image: "/assets/project-rag.jpg",
       visualType: "rag-pipeline",
-      metric: "94.1% Intent Routing · 82.3% Grounding",
+      metric: "94.1% Intent Routing · 82.3% Grounding · DOI 10.1007",
       description:
-        "Built a scalable AI guidance system combining Legal-BERT, T5 retrieval-augmented generation, hybrid BM25 + dense retrieval, cross-encoder reranking, ensemble BERT+CNN, and FAISS vector search to deliver verifiable legal and institutional answers.",
+        "Published Springer LNEE Vol. 1694 Ch. 26 framework combining Legal-BERT, T5 RAG with extractive fallback, RRF hybrid BM25 + FAISS retrieval, cross-encoder reranking, ensemble BERT+CNN routing, PII redaction, and India ERSS 112 safety guardrails.",
       caseStudy: {
         problem:
           "Generic chatbots hallucinate statutory sections and fail to distinguish legal statutes from campus or institutional policy queries when grounded citations are required.",
         solution:
-          "Engineered a multi-stage intent router (ensemble BERT + CNN) feeding a hybrid BM25 lexical + dense FAISS retriever, cross-encoder reranking, and grounded T5 generation.",
+          "Engineered a multi-stage ensemble BERT + CNN intent router feeding Reciprocal Rank Fusion (BM25 + FAISS), Cross-Encoder reranking, grounded T5 extractive fallback, and automatic email/phone PII masking.",
         impact: [
-          "Achieved 94.1% intent routing accuracy and 82.3% answer grounding score across evaluation sets.",
-          "Accepted for publication at Confluence 2026 (Springer Lecture Notes in Electrical Engineering - LNEE).",
-          "Deployed an interactive full-stack Netlify + Render FastAPI RAG portal surfacing cited statutory & policy passages with 0.0% measured hallucination.",
+          "Achieved 94.1% intent routing accuracy, 82.3% grounding, and 4.2/5 rating across 500 expert-audited answers (DOI: 10.1007/978-981-92-6632-6_26).",
+          "Published as Chapter 26 in Springer Lecture Notes in Electrical Engineering (LNEE Vol. 1694 — Advancements in IoT, Networking, and Cloud Computing).",
+          "Deployed an interactive Netlify + Render FastAPI RAG portal serving primary cited answers with ERSS 112 & IPC-vs-BNS notices and zero ungrounded fabrication.",
         ],
       },
       tags: ["Python", "Legal-BERT", "T5 RAG", "FAISS", "BM25", "Cross-Encoder"],

@@ -14,19 +14,21 @@ import {
   Quote,
 } from 'lucide-react';
 
-const BIBTEX_CITATION = `@inproceedings{lakshmi2026unified,
+const BIBTEX_CITATION = `@inproceedings{lakshmi2027unified,
   title     = {Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support},
   author    = {Lakshmi, S. Gani and Himaja, S. Purva and Shankar, K. Sai Uma and Reddy, P. Mohan and Reddy, P. Kushal Shiva Charith},
-  booktitle = {15th International Conference on Cloud Computing, Data Science and Engineering (Confluence)},
+  booktitle = {Advancements in IoT, Networking, and Cloud Computing},
   series    = {Lecture Notes in Electrical Engineering (LNEE)},
+  volume    = {1694},
+  chapter   = {26},
   publisher = {Springer Nature},
-  year      = {2026},
-  address   = {Amaravati, India}
+  year      = {2027},
+  doi       = {10.1007/978-981-92-6632-6_26}
 }`;
 
-const APA_CITATION = `Lakshmi, S. G., Himaja, S. P., Shankar, K. S. U., Reddy, P. M., & Reddy, P. K. S. C. (2026). Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support. In Proceedings of the 15th International Conference on Cloud Computing, Data Science & Engineering (Confluence 2026). Lecture Notes in Electrical Engineering (LNEE), Springer Nature.`;
+const APA_CITATION = `Lakshmi, S. G., Himaja, S. P., Shankar, K. S. U., Reddy, P. M., & Reddy, P. K. S. C. (2027). Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support. In Advancements in IoT, Networking, and Cloud Computing, Lecture Notes in Electrical Engineering (Vol. 1694, Ch. 26). Springer Nature. https://doi.org/10.1007/978-981-92-6632-6_26`;
 
-const IEEE_CITATION = `S. G. Lakshmi, S. P. Himaja, K. S. U. Shankar, P. M. Reddy, and P. K. S. C. Reddy, "Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support," in Proc. 15th Int. Conf. Cloud Comput., Data Sci. & Eng. (Confluence), ser. Lecture Notes in Electrical Engineering, Springer Nature, 2026.`;
+const IEEE_CITATION = `S. G. Lakshmi, S. P. Himaja, K. S. U. Shankar, P. M. Reddy, and P. K. S. C. Reddy, "Unified Digital Companion: A Scalable AI Framework for Legal Awareness and Contextual Public Support," in Advancements in IoT, Networking, and Cloud Computing, ser. Lecture Notes in Electrical Engineering, vol. 1694, ch. 26, Springer Nature, 2027, doi: 10.1007/978-981-92-6632-6_26.`;
 
 export default function PublicationModal({ isOpen, onClose }) {
   const [citationFormat, setCitationFormat] = useState('bibtex'); // 'bibtex' | 'apa' | 'ieee'
@@ -92,10 +94,10 @@ export default function PublicationModal({ isOpen, onClose }) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-semibold">
-                      SPRINGER NATURE • LNEE SERIES
+                      SPRINGER LNEE VOL. 1694 • CH. 26
                     </span>
                     <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                      CAMERA-READY ACCEPTED
+                      DOI: 10.1007/978-981-92-6632-6_26
                     </span>
                   </div>
                   <h3 className="font-display font-medium text-white text-base sm:text-lg mt-0.5">
@@ -132,7 +134,7 @@ export default function PublicationModal({ isOpen, onClose }) {
                   <span>P. Kushal Shiva Charith Reddy</span>
                 </div>
                 <p className="text-xs font-mono text-slate-400">
-                  School of Computing, Amrita Vishwa Vidyapeetham, Amaravati, India • Confluence 2026
+                  School of Computing, Amrita Vishwa Vidyapeetham, Amaravati, India • Advancements in IoT, Networking, and Cloud Computing (LNEE Vol. 1694)
                 </p>
               </div>
 
@@ -161,8 +163,8 @@ export default function PublicationModal({ isOpen, onClose }) {
                     <span className="text-[10px] font-mono uppercase tracking-wider">Hallucination</span>
                     <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                   </div>
-                  <div className="text-2xl font-display font-semibold text-emerald-400">0.0%</div>
-                  <div className="text-[10px] text-slate-400 font-mono">Strict verification</div>
+                  <div className="text-2xl font-display font-semibold text-emerald-400">7.9%</div>
+                  <div className="text-[10px] text-slate-400 font-mono">0% extractive mode</div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-black/40 border border-white/5 space-y-1">
@@ -186,9 +188,7 @@ export default function PublicationModal({ isOpen, onClose }) {
                   language processing to provide legal awareness, public assistance, and institutional guidance within a
                   unified intelligent framework. Using fine-tuned InLegalBERT and T5 models for domain-specific reasoning,
                   we develop a hybrid retrieval architecture that combines dense-sparse vector search with a cross-encoder
-                  reranker. Experimental evaluation demonstrates that UDC achieves 82.3% grounding accuracy, 62.4% F1, and
-                  94.1% intent-route accuracy on the IndicLegalQA corpus, with zero measured hallucination under strict
-                  verification guardrails.
+                  reranker. Experimental evaluation demonstrates that UDC achieves 48.7% EM, 62.4% F1, 82.3% grounding accuracy, and 94.1% intent-route accuracy (7.9% end-to-end hallucination vs. 19.8% TF-IDF+BERT baseline; 4.2/5 rating across 500 expert-audited answers).
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-2">
                   {['Legal QA', 'Retrieval-Augmented Generation', 'InLegalBERT', 'IndicLegalQA', 'Hybrid FAISS+BM25', 'Cross-Encoder', 'Explainable AI'].map(
@@ -252,7 +252,7 @@ export default function PublicationModal({ isOpen, onClose }) {
 
             {/* Bottom Footer */}
             <div className="flex items-center justify-between px-6 py-3 border-t border-white/10 bg-[#0e1626]/80 text-xs font-mono text-slate-400">
-              <span>Presented at Confluence 2026</span>
+              <span>LNEE Vol. 1694 · Chapter 26 · DOI: 10.1007/978-981-92-6632-6_26</span>
               <button
                 type="button"
                 onClick={onClose}

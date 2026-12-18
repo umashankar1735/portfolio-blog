@@ -835,15 +835,15 @@ const Projects = () => {
                           <div>
                             <div className="flex items-center gap-2">
                               <span className="text-[10px] font-mono text-cyan-300 font-semibold uppercase tracking-wider bg-cyan-500/15 px-2 py-0.5 rounded">
-                                SPRINGER NATURE • LNEE
+                                SPRINGER LNEE VOL. 1694 • CH. 26
                               </span>
-                              <span className="text-[10px] font-mono text-emerald-400">CAMERA-READY</span>
+                              <span className="text-[10px] font-mono text-emerald-400">DOI: 10.1007/978-981-92-6632-6_26</span>
                             </div>
                             <h4 className="text-sm font-semibold text-white font-display mt-0.5">
-                              Confluence 2026 Research Publication
+                              Springer LNEE Vol. 1694 · Chapter 26 Publication
                             </h4>
                             <p className="text-xs text-slate-300 font-mono">
-                              82.3% Grounding · 94.1% Routing · Abstract & 1-Click BibTeX/APA
+                              82.3% Grounding · 94.1% Routing · 4.2/5 Audit · Abstract & 1-Click BibTeX
                             </p>
                           </div>
                         </div>
