@@ -193,12 +193,12 @@ export const portfolioData = {
         impact: [
           "Achieved 94.1% intent routing accuracy and 82.3% answer grounding score across evaluation sets.",
           "Accepted for publication at Confluence 2026 (Springer Lecture Notes in Electrical Engineering - LNEE).",
-          "Deployed an interactive full-stack FastAPI RAG portal on Render surfacing cited statutory & policy passages with 0.0% measured hallucination.",
+          "Deployed an interactive full-stack Netlify + Render FastAPI RAG portal surfacing cited statutory & policy passages with 0.0% measured hallucination.",
         ],
       },
       tags: ["Python", "Legal-BERT", "T5 RAG", "FAISS", "BM25", "Cross-Encoder"],
       github: "https://github.com/umashankar1735/unified-digital-companion",
-      liveUrl: "https://unified-digital-companion.onrender.com/",
+      liveUrl: "https://unified-digital-companion.netlify.app/",
       hasPublication: true,
     },
     {
