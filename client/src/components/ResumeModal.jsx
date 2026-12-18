@@ -115,7 +115,7 @@ export default function ResumeModal({ isOpen, onClose }) {
       {isOpen && (
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-hidden"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-6 overflow-hidden"
         >
           {/* Backdrop */}
           <Motion.div

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Award, Cloud, ExternalLink, Maximize2, X } from 'lucide-react';
 import SectionHeader from './SectionHeader';
@@ -13,6 +14,21 @@ function trackSpotlight(e) {
 const Certifications = () => {
   const { certifications } = portfolioData;
   const [activeCert, setActiveCert] = useState(null);
+
+  useEffect(() => {
+    if (!activeCert) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setActiveCert(null);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+      window.__lenis?.start();
+    };
+  }, [activeCert]);
 
   return (
     <section id="certifications" className="relative py-24 px-5 sm:px-8">
@@ -104,50 +120,54 @@ const Certifications = () => {
       </div>
 
       {/* Lightbox Modal */}
-      <AnimatePresence>
-        {activeCert && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            data-lenis-prevent
-            onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overscroll-contain"
-          >
-            <Motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="glass-panel rounded-3xl max-w-3xl w-full p-5 sm:p-6 border border-cyan-400/35 shadow-cyber-lg"
-            >
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div>
-                  <p className="text-xs font-mono text-cyan-300">
-                    {activeCert.org} · {activeCert.year}
-                  </p>
-                  <h3 className="font-display text-xl font-bold text-white">{activeCert.title}</h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveCert(null)}
-                  aria-label="Close certificate preview"
-                  className="p-2 rounded-full bg-slate-900 text-slate-300 hover:text-cyan-300 border border-cyan-400/25"
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {activeCert && (
+              <Motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                data-lenis-prevent
+                onClick={() => setActiveCert(null)}
+                className="fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overscroll-contain"
+              >
+                <Motion.div
+                  initial={{ scale: 0.94, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.94, opacity: 0 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="glass-panel rounded-3xl max-w-3xl w-full p-5 sm:p-6 border border-cyan-400/35 shadow-cyber-lg"
                 >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
-                <img
-                  src={activeCert.image}
-                  alt={activeCert.title}
-                  className="w-full max-h-[70vh] object-contain mx-auto"
-                />
-              </div>
-            </Motion.div>
-          </Motion.div>
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                      <p className="text-xs font-mono text-cyan-300">
+                        {activeCert.org} · {activeCert.year}
+                      </p>
+                      <h3 className="font-display text-xl font-bold text-white">{activeCert.title}</h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCert(null)}
+                      aria-label="Close certificate preview"
+                      className="p-2 rounded-full bg-slate-900 text-slate-300 hover:text-cyan-300 border border-cyan-400/25"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+                  <div className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+                    <img
+                      src={activeCert.image}
+                      alt={activeCert.title}
+                      className="w-full max-h-[70vh] object-contain mx-auto"
+                    />
+                  </div>
+                </Motion.div>
+              </Motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 };

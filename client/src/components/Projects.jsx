@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import {
   Activity,
@@ -748,17 +749,20 @@ const Projects = () => {
         )}
       </div>
 
-      {/* Rich Case Study Modal (Problem -> Build -> Result) */}
-      <AnimatePresence>
-        {modalProject && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            data-lenis-prevent
-            onClick={() => setModalProject(null)}
-            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden"
-          >
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            {/* Rich Case Study Modal (Problem -> Build -> Result) */}
+            <AnimatePresence>
+              {modalProject && (
+                <Motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  data-lenis-prevent
+                  onClick={() => setModalProject(null)}
+                  className="fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+                >
             <Motion.div
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -833,40 +837,35 @@ const Projects = () => {
                         {modalProject.caseStudy.problem}
                       </p>
                     </div>
-                    <div className="rounded-2xl bg-slate-950/75 border border-cyan-500/15 p-4 flex flex-col justify-between">
-                      <div>
-                        <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5 flex items-center justify-between">
-                          <span>02 // How I Built It</span>
-                          <span className="text-[10px] text-slate-500 font-mono">SYSTEM PIPELINE</span>
-                        </p>
-                        <p className="text-sm text-slate-300 leading-relaxed mb-3">
-                          {modalProject.caseStudy.solution}
-                        </p>
-                      </div>
-
-                      {ARCHITECTURE_FLOWS[modalProject.id] && (
-                        <div className="mt-2 p-3 rounded-xl bg-black/50 border border-white/5 space-y-2">
-                          <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                            <Workflow className="w-3 h-3" />
-                            <span>Execution Topology</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-[10px] font-mono scrollbar-thin">
-                            {ARCHITECTURE_FLOWS[modalProject.id].map((step, idx, arr) => (
-                              <React.Fragment key={step.label}>
-                                <div className="shrink-0 px-2 py-1.5 rounded-lg bg-slate-900 border border-white/10 text-center min-w-[90px]">
-                                  <div className="text-cyan-300 font-semibold truncate">{step.label}</div>
-                                  <div className="text-[9px] text-slate-400 truncate">{step.sub}</div>
-                                  <div className="mt-0.5 text-[8px] text-emerald-400/90 font-mono">{step.badge}</div>
-                                </div>
-                                {idx < arr.length - 1 && (
-                                  <ChevronRight className="w-3 h-3 text-cyan-500/60 shrink-0" />
-                                )}
-                              </React.Fragment>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                    <div className="rounded-2xl bg-slate-950/75 border border-cyan-500/15 p-4">
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 mb-1.5 flex items-center justify-between">
+                        <span>02 // How I Built It</span>
+                        <span className="text-[10px] text-slate-500 font-mono">SYSTEM PIPELINE</span>
+                      </p>
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        {modalProject.caseStudy.solution}
+                      </p>
                     </div>
+                    {ARCHITECTURE_FLOWS[modalProject.id] && (
+                      <div className="sm:col-span-2 p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2.5">
+                        <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                          <Workflow className="w-3.5 h-3.5" />
+                          <span>Execution Topology</span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px] font-mono">
+                          {ARCHITECTURE_FLOWS[modalProject.id].map((step) => (
+                            <div
+                              key={step.label}
+                              className="px-2.5 py-2 rounded-lg bg-slate-900/95 border border-white/10 text-center"
+                            >
+                              <div className="text-cyan-300 font-semibold leading-tight">{step.label}</div>
+                              <div className="text-[9px] text-slate-400 mt-0.5 leading-tight">{step.sub}</div>
+                              <div className="mt-1 text-[8px] text-emerald-400/90 font-mono">{step.badge}</div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     {modalProject.hasPublication && (
                       <div className="sm:col-span-2 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/50 via-slate-950 to-blue-950/40 border border-cyan-400/35 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-cyan-950/30">
                         <div className="flex items-center gap-3">
@@ -1031,17 +1030,17 @@ const Projects = () => {
         )}
       </AnimatePresence>
 
-      {/* Lightweight Stealth Venture Overview Modal (The Legacy) */}
-      <AnimatePresence>
-        {modalLegacy && (
-          <Motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            data-lenis-prevent
-            onClick={() => setModalLegacy(null)}
-            className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden"
-          >
+            {/* Lightweight Stealth Venture Overview Modal (The Legacy) */}
+            <AnimatePresence>
+              {modalLegacy && (
+                <Motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  data-lenis-prevent
+                  onClick={() => setModalLegacy(null)}
+                  className="fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-hidden"
+                >
             <Motion.div
               initial={{ scale: 0.94, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -1114,9 +1113,12 @@ const Projects = () => {
                 </div>
               </div>
             </Motion.div>
-          </Motion.div>
+                  </Motion.div>
+                )}
+              </AnimatePresence>
+          </>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 };
