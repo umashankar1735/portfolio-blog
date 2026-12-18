@@ -252,6 +252,38 @@ export const portfolioData = {
       },
       tags: ["C#", ".NET 8", "ASP.NET Core", "EF Core", "SQL Server", "Layered Arch"],
       github: "https://github.com/Saiumashankar11/instore_optima",
+      screenshots: [
+        {
+          title: "01 · Landing & Live Monitor",
+          caption: "Hero showcase with live inventory telemetry console preview",
+          src: "/assets/instore-01-landing.png",
+        },
+        {
+          title: "02 · Authentication & MFA Flow",
+          caption: "JWT sign-in, role-guarded routing, and email/TOTP OTP verification",
+          src: "/assets/instore-02-auth.png",
+        },
+        {
+          title: "03 · Executive Home Dashboard",
+          caption: "Real-time KPIs for stock health, replenishment pipeline, and revenue",
+          src: "/assets/instore-03-dashboard.png",
+        },
+        {
+          title: "04 · Product Catalog & Thresholds",
+          caption: "SKU management with min/max stock thresholds and supplier links",
+          src: "/assets/instore-04-products.png",
+        },
+        {
+          title: "05 · Customer Orders & Line Items",
+          caption: "Order lifecycle management with interactive side-drawer item view",
+          src: "/assets/instore-05-orders.png",
+        },
+        {
+          title: "06 · Automated Stock Replenishment",
+          caption: "Threshold-triggered restock requests with manager approve/reject controls",
+          src: "/assets/instore-06-replenishment.png",
+        },
+      ],
     },
     {
       id: "spatio-temporal-video-summarizer",

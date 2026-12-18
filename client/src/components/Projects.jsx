@@ -6,12 +6,14 @@ import {
   Binary,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Cpu,
   ExternalLink,
   Github,
   HeartPulse,
   Image as ImageIcon,
+  Images,
   Layers,
   Leaf,
   ScanFace,
@@ -399,6 +401,12 @@ const Projects = () => {
   const [stageTilt, setStageTilt] = useState({ rx: 0, ry: 0 });
   const [stageView, setStageView] = useState('image');
   const [modalView, setModalView] = useState('image');
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
+
+  const openProjectModal = (project) => {
+    setActiveShotIdx(0);
+    setModalProject(project);
+  };
 
   const visibleProjects =
     activeFilter === 'All'
@@ -498,13 +506,13 @@ const Projects = () => {
                   onFocus={() => setActiveProject(project)}
                   onClick={() => {
                     setActiveProject(project);
-                    setModalProject(project);
+                    openProjectModal(project);
                   }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
                       setActiveProject(project);
-                      setModalProject(project);
+                      openProjectModal(project);
                     }
                   }}
                   className={`group relative border-b border-cyan-500/20 py-5 sm:py-6 px-3 sm:px-5 transition-all duration-300 cursor-pointer ${
@@ -674,7 +682,7 @@ const Projects = () => {
                     <div className="mt-6 pt-5 border-t border-cyan-500/15 flex items-center gap-3">
                       <button
                         type="button"
-                        onClick={() => setModalProject(stageProject)}
+                        onClick={() => openProjectModal(stageProject)}
                         data-cursor="CASE STUDY"
                         className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 shadow-cyber-sm hover:shadow-cyber-md transition"
                       >
@@ -691,7 +699,7 @@ const Projects = () => {
                         <Github className="w-4 h-4" />
                         Source
                       </a>
-                      {stageProject.liveUrl && (
+                      {stageProject.liveUrl ? (
                         <a
                           href={stageProject.liveUrl}
                           target="_blank"
@@ -702,6 +710,17 @@ const Projects = () => {
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>
+                      ) : stageProject.screenshots?.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => openProjectModal(stageProject)}
+                          data-cursor="GALLERY"
+                          className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-mono font-semibold text-cyan-200 bg-slate-900 border border-cyan-400/35 hover:bg-cyan-500/15 transition"
+                          aria-label="View application screenshots"
+                        >
+                          <Images className="w-4 h-4" />
+                          <span>{stageProject.screenshots.length}</span>
+                        </button>
                       )}
                     </div>
                   </div>
@@ -877,6 +896,72 @@ const Projects = () => {
                 ) : (
                   <p className="text-slate-300 leading-relaxed">{modalProject.description}</p>
                 )}
+
+                {modalProject.screenshots?.length > 0 && (() => {
+                  const shots = modalProject.screenshots;
+                  const safeIdx = Math.min(activeShotIdx, shots.length - 1);
+                  const current = shots[safeIdx];
+                  return (
+                    <div className="rounded-2xl bg-slate-950/80 border border-cyan-500/20 p-4 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-cyan-400 inline-flex items-center gap-1.5">
+                          <Images className="w-3.5 h-3.5" />
+                          <span>UI Preview Gallery ({shots.length} Screens)</span>
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-400">
+                          {safeIdx + 1} / {shots.length} · {current.title}
+                        </span>
+                      </div>
+
+                      <div className="relative rounded-xl overflow-hidden border border-white/10 bg-slate-950 aspect-video">
+                        <img
+                          src={current.src}
+                          alt={current.title}
+                          className="w-full h-full object-cover object-top"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setActiveShotIdx((safeIdx - 1 + shots.length) % shots.length)}
+                          aria-label="Previous screenshot"
+                          className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-slate-950/80 text-white border border-cyan-400/35 hover:bg-cyan-500/20 transition"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setActiveShotIdx((safeIdx + 1) % shots.length)}
+                          aria-label="Next screenshot"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-slate-950/80 text-white border border-cyan-400/35 hover:bg-cyan-500/20 transition"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </div>
+
+                      <p className="text-xs text-slate-300 font-mono">{current.caption}</p>
+
+                      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                        {shots.map((shot, idx) => (
+                          <button
+                            key={shot.src}
+                            type="button"
+                            onClick={() => setActiveShotIdx(idx)}
+                            className={`group rounded-lg overflow-hidden border text-left transition ${
+                              idx === safeIdx
+                                ? 'border-cyan-400 ring-1 ring-cyan-400/60'
+                                : 'border-white/10 opacity-70 hover:opacity-100 hover:border-cyan-400/40'
+                            }`}
+                          >
+                            <img
+                              src={shot.src}
+                              alt={shot.title}
+                              className="w-full h-12 object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })()}
 
                 <div className="flex flex-wrap gap-2">
                   {modalProject.tags.map((tag) => (
